@@ -10,52 +10,32 @@ interface ValentineCardProps {
 }
 
 export default function ValentineCard({ onYes }: ValentineCardProps) {
-  const [noBtnState, setNoBtnState] = useState({ x: 0, y: 0, text: "No 😢", isFixed: false })
+  const [taunt, setTaunt] = useState("")
 
   const taunts = [
-    "Are you sure?",
-    "Really?",
-    "Think again!",
-    "Last chance!",
-    "Surely not?",
-    "You might regret this!",
-    "Give it another thought!",
-    "Are you absolutely certain?",
-    "This could be a mistake!",
-    "Have a heart!",
-    "Don't be so cold!",
-    "Change of heart?",
-    "Wouldn't you reconsider?",
-    "Is that your final answer?",
-    "You're breaking my heart ;(",
+    "Are you sure? 🥺",
+    "Really? 💔",
+    "Think again! 💭",
+    "Last chance! ⏳",
+    "Surely not? 😢",
+    "You might regret this! 😱",
+    "Give it another thought! 🤔",
+    "Are you absolutely certain? 🤨",
+    "This could be a mistake! 😬",
+    "Have a heart! 💖",
+    "Don't be so cold! 🥶",
+    "Change of heart? 🔁",
+    "Wouldn't you reconsider? 🥺",
+    "Is that your final answer? 🔒",
+    "You're breaking my heart ;( 💔",
+    "Pls don't do this! 🙏",
+    "I'll be so sad! 😭",
+    "But I love you! ❤️",
   ]
 
-  const moveNoButton = () => {
-    // Get viewport dimensions (with safety padding)
-    const padding = 50
-    const btnWidth = 250 // Approximate max width
-    const btnHeight = 80 // Approximate max height
-
-    // Calculate safe bounds
-    // We want the button to stay within:
-    // X: [-maxX, maxX] relative to center
-    // Y: [-maxY, maxY] relative to center
-
-    // Total available width/height minus button size and padding
-    const safeWidth = window.innerWidth - btnWidth - (padding * 2)
-    const safeHeight = window.innerHeight - btnHeight - (padding * 2)
-
-    // Half of that is our range from the center
-    const maxX = Math.max(0, safeWidth / 2)
-    const maxY = Math.max(0, safeHeight / 2)
-
-    // Generate random position within safe bounds
-    const x = (Math.random() * 2 - 1) * maxX
-    const y = (Math.random() * 2 - 1) * maxY
-
+  const handleNoInteraction = () => {
     const randomTaunt = taunts[Math.floor(Math.random() * taunts.length)]
-
-    setNoBtnState({ x, y, text: randomTaunt })
+    setTaunt(randomTaunt)
   }
 
   return (
@@ -91,6 +71,10 @@ export default function ValentineCard({ onYes }: ValentineCardProps) {
             />
           </div>
 
+          <div className="h-8 text-xl text-rose-500 font-fredoka font-bold text-center min-h-[2rem]">
+            {taunt}
+          </div>
+
           <div className="flex flex-col md:flex-row gap-4 w-full justify-center items-center mt-4 h-32 relative">
             <motion.div
               animate={{ scale: [1, 1.05, 1] }}
@@ -106,18 +90,16 @@ export default function ValentineCard({ onYes }: ValentineCardProps) {
             </motion.div>
 
             <motion.div
-              animate={noBtnState.isFixed ? { left: noBtnState.x, top: noBtnState.y } : {}}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              onHoverStart={moveNoButton}
-              onClick={moveNoButton} // For mobile touch fallback
-              style={noBtnState.isFixed ? { position: 'fixed', left: 0, top: 0, zIndex: 50 } : {}}
-              className={noBtnState.isFixed ? "fixed" : "absolute md:static"}
+              whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
+              onHoverStart={handleNoInteraction}
+              onClick={handleNoInteraction}
+              className="z-10"
             >
               <Button
                 variant="outline"
                 className="px-8 py-6 text-xl border-2 border-slate-300 text-slate-500 hover:text-slate-600 hover:bg-slate-100 rounded-full font-bold font-fredoka min-w-[140px] whitespace-nowrap"
               >
-                {noBtnState.text}
+                No 😢
               </Button>
             </motion.div>
           </div>
